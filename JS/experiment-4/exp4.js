@@ -5,7 +5,7 @@ const { buildSchema } = require("graphql");
 const app = express();
 
 
-const schema = buildSchema(`
+const schema = buildSchema
     type User {
         id: ID!
         name: String!
