@@ -1,23 +1,20 @@
-# FSD Backend Project
-
-## Overview
-This repository contains Node.js and JavaScript practice work.
-
-## Features
-- HTTP server
-- GET and POST request handling
-- EventEmitter examples
-- JavaScript practice programs
-- Portfolio frontend
-
-## Run the server
-node main.js
-
-## Server URL
-http://localhost:8000
+# Backend and Web Designing Project
 
 ## Technologies
-- JavaScript
 - Node.js
+- JavaScript
 - HTML
 - CSS
+
+## Modules
+- HTTP Server
+- EventEmitter
+- Mathematics utilities
+- JavaScript practice
+- Portfolio
+
+## Run
+node main.js
+
+## Utility functions
+Import functions from utils.js.
