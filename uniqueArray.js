@@ -1,4 +1,4 @@
-function removeDuplicates(items) {
-    return [...new Set(items)];
+function removeDuplicates(arr) {
+ return [...new Set(arr)];
 }
 module.exports = { removeDuplicates };
