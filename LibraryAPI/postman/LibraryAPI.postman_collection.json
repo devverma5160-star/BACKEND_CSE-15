@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Library Management API",
+    "description": "Postman requests for all eight assignment endpoints. Run the create-book request first and use returned IDs in later requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "bookId",
+      "value": "REPLACE_WITH_BOOK_ID"
+    },
+    {
+      "key": "issueId",
+      "value": "REPLACE_WITH_ISSUE_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Create book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"The Alchemist\",\n  \"author\": \"Paulo Coelho\",\n  \"copies\": 5\n}"
+            },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Get all books",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Get one book",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books/{{bookId}}"
+          }
+        },
+        {
+          "name": "Update book",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"copies\": 6\n}"
+            },
+            "url": "{{baseUrl}}/api/books/{{bookId}}"
+          }
+        },
+        {
+          "name": "Delete book (run after issue tests)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/books/{{bookId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Issues",
+      "item": [
+        {
+          "name": "Issue book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"bookId\": \"{{bookId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/issues"
+          }
+        },
+        {
+          "name": "Get all issues",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/issues"
+          }
+        },
+        {
+          "name": "Return book",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/issues/{{issueId}}/return"
+          }
+        }
+      ]
+    }
+  ]
+}
